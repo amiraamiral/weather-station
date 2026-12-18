@@ -1,0 +1,132 @@
+:root {
+  --night: #0e1c29;
+  --panel: #14283a;
+  --panel-2: #1a3248;
+  --line: #2b465e;
+  --text: #e7eef4;
+  --muted: #94a9ba;
+  --temp: #f4a93d;
+  --hum: #4cc4e8;
+  --danger: #ff8a7a;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0;
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--night);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; margin: 0; font-weight: 600; }
+h1 { font-size: 2rem; letter-spacing: 0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; color: var(--muted); font-weight: 500; letter-spacing: 0.03em; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Masthead */
+.masthead { background: #0a1520; border-bottom: 3px solid var(--hum); }
+.masthead-inner {
+  max-width: 1040px; margin: 0 auto; padding: 18px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.coords { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+.clock { margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: 1.6rem; font-weight: 500; color: var(--hum); font-variant-numeric: tabular-nums; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 8px; display: grid; gap: 24px; }
+
+/* Console */
+.console, .panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.console-head, .log-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.stamp { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.instruments { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.instrument { background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 20px; }
+
+.readout { margin: 6px 0 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: 1; }
+.readout span:first-child { font-size: 4.5rem; font-variant-numeric: tabular-nums; }
+.readout .unit { font-size: 1.8rem; font-weight: 500; margin-left: 4px; color: var(--muted); }
+.readout.temp span:first-child { color: var(--temp); }
+.readout.hum span:first-child { color: var(--hum); }
+
+/* Temperature scale */
+.scale { margin-top: 20px; }
+.track { height: 12px; background: var(--panel-2); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--hum), var(--temp)); background-size: 100% 100%; transition: width 0.6s ease; }
+.ticks { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+/* Humidity dial */
+.dial { position: relative; max-width: 260px; margin: 6px auto 0; }
+.dial svg { width: 100%; display: block; }
+.dial-track, .dial-fill { fill: none; stroke-width: 12; stroke-linecap: round; }
+.dial-track { stroke: var(--panel-2); }
+.dial-fill { stroke: var(--hum); transition: stroke-dasharray 0.6s ease; }
+.dial-label { fill: var(--muted); font-size: 10px; font-family: "Barlow", sans-serif; }
+.dial .readout { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; margin: 0; }
+.dial .readout span:first-child { font-size: 3.6rem; }
+.dial .readout .unit { font-size: 1.4rem; }
+
+/* Action */
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+#fetch-btn {
+  background: var(--hum); color: #07202c; border: 0; border-radius: var(--radius);
+  padding: 11px 26px; font-weight: 600; font-size: 1rem;
+}
+#fetch-btn:hover { background: #7cd6f0; }
+#fetch-btn:disabled { opacity: 0.6; cursor: progress; }
+.status { margin: 0; color: var(--muted); min-height: 1.5em; }
+.status.error { color: var(--danger); }
+
+/* Charts */
+.panel h2 { margin-bottom: 16px; }
+.log-head h2 { margin-bottom: 0; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 11px; font-family: "Barlow", sans-serif; }
+.chart .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+/* Log */
+.tabs { display: flex; gap: 4px; }
+.tabs button {
+  background: transparent; color: var(--muted); border: 1px solid var(--line);
+  padding: 6px 14px; border-radius: var(--radius);
+}
+.tabs button[aria-selected="true"] { background: var(--panel-2); color: var(--text); border-color: var(--hum); }
+.table-wrap { overflow-x: auto; max-height: 420px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--panel-2); font-weight: 600; color: var(--muted); font-size: 0.9rem; }
+th.num, td.num { text-align: right; }
+tbody tr:last-child td { border-bottom: 0; }
+td.temp { color: var(--temp); }
+td.hum { color: var(--hum); }
+td.empty { text-align: center; color: var(--muted); padding: 28px; }
+.del { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: var(--radius); padding: 3px 10px; font-size: 0.85rem; }
+.del:hover { color: var(--danger); border-color: var(--danger); }
+.count { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+footer { max-width: 1040px; margin: 0 auto; padding: 8px 20px 32px; color: var(--muted); font-size: 0.9rem; }
+
+:focus-visible { outline: 2px solid var(--temp); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .instruments, .charts { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+  .readout span:first-child { font-size: 3.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill, .dial-fill { transition: none; }
+}
